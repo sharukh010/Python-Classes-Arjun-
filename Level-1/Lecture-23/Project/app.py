@@ -152,8 +152,11 @@ while True:
                     subject = SUBJECTS[sub_choice-1]
                     print(f"Enter {SUBJECTS[sub_choice-1]} marks: ")
                     new_marks = int(input("Marks: "))
-                    student["marks"][subject] = new_marks 
-                    print("Marks updated..")
+                    if new_marks >= 0 and new_marks <= 100: 
+                        student["marks"][subject] = new_marks 
+                        print("Marks updated..")
+                    else: 
+                        print("Invalid marks..")
                 else: 
                     print("Invalid subject ID...")
 
