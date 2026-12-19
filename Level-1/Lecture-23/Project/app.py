@@ -1,6 +1,20 @@
 def add_student(student: dict):
     students.append(student)
 
+def print_student(student: dict): 
+    for key in student: 
+        if key != "marks": 
+            print(f"{key.title()}: {student[key]}")
+        else: 
+            print("Marks: ")
+            for subject in student["marks"]: 
+                print(f"{subject.title()}: {student["marks"][subject]}")
+
+def print_students(): 
+    for student in students: 
+        print_student(student)
+        print("="*20)
+
 MENU = """====================================
        STUDENT MANAGEMENT SYSTEM
 ====================================
@@ -20,8 +34,35 @@ MENU = """====================================
 
 SUBJECTS = ("Math","English","Chemistry","Physics","Computer Science")
 
-students = [] # storage for all the students 
-next_id = 1 
+students = [
+    {
+        "id":1,
+        "name":"Alex",
+        "age":14,
+        "gender":"male",
+        "marks":{
+            "Math":55,
+            "English":60,
+            "Chemistry":65,
+            "Physics":70,
+            "Computer Science":75,
+        }
+    },
+    {
+        "id":2,
+        "name":"Bob",
+        "age":14,
+        "gender":"male",
+        "marks":{
+            "Math":65,
+            "English":70,
+            "Chemistry":85,
+            "Physics":90,
+            "Computer Science":95,
+        }
+    }
+] # storage for all the students 
+next_id = 3 
 
 while True: 
     print(MENU)
@@ -43,11 +84,13 @@ while True:
                 "gender":gender,
                 "marks":marks.copy(),
             }
+            next_id += 1 
             add_student(student)
             print(f"Student with id {student["id"]} is added")
 
         case 2: 
             print("All Students: ")
+            print_students()
         case 3: 
             print("Search Student: ")
         case 4: 
