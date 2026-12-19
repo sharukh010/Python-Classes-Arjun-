@@ -15,6 +15,12 @@ def print_students():
         print_student(student)
         print("="*20)
 
+def get_student(student_id: int)->(dict | None):
+    for student in students: 
+        if student["id"] == student_id: 
+            return student 
+    return None 
+ 
 MENU = """====================================
        STUDENT MANAGEMENT SYSTEM
 ====================================
@@ -93,6 +99,12 @@ while True:
             print_students()
         case 3: 
             print("Search Student: ")
+            student_id = int(input("ID: "))
+            student = get_student(student_id)
+            if student is None: 
+                print("Student not found..")
+            else: 
+                print_student(student)
         case 4: 
             print("Update Student Details: ")
         case 5: 
