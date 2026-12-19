@@ -1,3 +1,6 @@
+def add_student(student: dict):
+    students.append(student)
+
 MENU = """====================================
        STUDENT MANAGEMENT SYSTEM
 ====================================
@@ -15,12 +18,34 @@ MENU = """====================================
 11. Generate Student Report
 12. Exit"""
 
+SUBJECTS = ("Math","English","Chemistry","Physics","Computer Science")
+
+students = [] # storage for all the students 
+next_id = 1 
+
 while True: 
     print(MENU)
     choice = int(input("Enter your choice: "))
     match choice: 
         case 1: 
             print("Adding a Student...")
+            name = input("Name: ")
+            age = int(input("Age: "))
+            gender = input("Gender: ")
+            marks = {} 
+            for subject in SUBJECTS: 
+                m = int(input(f"Enter {subject} Marks: "))
+                marks[subject] = m 
+            student = {
+                "id":next_id,
+                "name":name,
+                "age":age,
+                "gender":gender,
+                "marks":marks.copy(),
+            }
+            add_student(student)
+            print(f"Student with id {student["id"]} is added")
+
         case 2: 
             print("All Students: ")
         case 3: 
