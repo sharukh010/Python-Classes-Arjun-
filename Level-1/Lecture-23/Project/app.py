@@ -20,7 +20,32 @@ def get_student(student_id: int)->(dict | None):
         if student["id"] == student_id: 
             return student 
     return None 
- 
+
+def get_student_marks(student): 
+    total = 0 
+    average_marks = 0 
+    num_subjects = 5  
+    for subject in student["marks"]: 
+        total += student["marks"][subject]
+    average_marks = total / num_subjects
+    return total, average_marks
+
+def get_student_grade(student)->str:
+    _,average = get_student_marks(student)
+    if average <= 100 and average >= 90: 
+        return "A+"
+    elif average >= 80: 
+        return "A"
+    elif average >= 70: 
+        return "B"
+    elif average >= 60: 
+        return "C"
+    elif average >= 50: 
+        return "D"
+    else: 
+        return "F"
+    
+
 MENU = """====================================
        STUDENT MANAGEMENT SYSTEM
 ====================================
@@ -163,6 +188,12 @@ while True:
 
         case 7: 
             print("Calculate Student Grade: ")
+            student_id = int(input("ID: "))
+            student = get_student(student_id)
+            if student is None: 
+                print("Student not found..")
+            else: 
+                print(f"Grade: {get_student_grade(student)}")
         case 8: 
             print("Display Class Performance: ")
         case 9: 
