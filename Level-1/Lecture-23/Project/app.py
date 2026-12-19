@@ -30,7 +30,7 @@ MENU = """====================================
 3. Search Student
 4. Update Student Details
 5. Delete Student
-6. Enter Student Marks
+6. Update Student Marks
 7. Calculate Student Grade
 8. Display Class Performance
 9. Display Topper
@@ -107,6 +107,28 @@ while True:
                 print_student(student)
         case 4: 
             print("Update Student Details: ")
+            student_id = int(input("ID: "))
+            student = get_student(student_id)
+            if student is None: 
+                print("Student not found..")
+            else: 
+                print("1.Name\n2.Age\n3.Gender")
+                sub_choice = int(input("Choose an option to edit: "))
+                match sub_choice: 
+                    case 1: 
+                        name = input("Name: ") 
+                        student["name"] = name 
+                        print("Name updated..")
+                    case 2: 
+                        age = int(input("Age: "))
+                        student["age"] = age 
+                        print("Age updated..")
+                    case 3: 
+                        gender = input("Gender: ")
+                        student["gender"] = gender 
+                        print("Gender updated..")
+                    case _: 
+                        print("Invalid choice, Try again..")
         case 5: 
             print("Delete Student: ")
             student_id = int(input("ID: "))
@@ -117,7 +139,25 @@ while True:
                 students.remove(student)
                 print("Student deleted...")
         case 6: 
-            print("Enter Student marks: ")
+            print("Update Student marks: ")
+            student_id = int(input("ID: "))
+            student = get_student(student_id)
+            if student is None: 
+                print("Student not found...")
+            else: 
+                for i,subject in enumerate(SUBJECTS):
+                    print(f"{i+1}. {subject}")
+                sub_choice = int(input("Choose the subject: "))
+                if sub_choice >= 1 and sub_choice <= 5: 
+                    subject = SUBJECTS[sub_choice-1]
+                    print(f"Enter {SUBJECTS[sub_choice-1]} marks: ")
+                    new_marks = int(input("Marks: "))
+                    student["marks"][subject] = new_marks 
+                    print("Marks updated..")
+                else: 
+                    print("Invalid subject ID...")
+
+
         case 7: 
             print("Calculate Student Grade: ")
         case 8: 
