@@ -109,6 +109,13 @@ while True:
             print("Update Student Details: ")
         case 5: 
             print("Delete Student: ")
+            student_id = int(input("ID: "))
+            student = get_student(student_id)
+            if student is None: 
+                print("Student not found...")
+            else: 
+                students.remove(student)
+                print("Student deleted...")
         case 6: 
             print("Enter Student marks: ")
         case 7: 
