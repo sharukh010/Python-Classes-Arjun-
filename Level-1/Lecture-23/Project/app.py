@@ -45,8 +45,22 @@ def get_student_grade(student)->str:
     else: 
         return "F"
 
-    
+def get_max_average(): 
+    averages = [] 
+    for student in students: 
+        _,average = get_student_marks(student)
+        if student["passed"]: 
+            averages.append(average)
+    return max(averages)
 
+def get_toppers(): 
+    max_average = get_max_average()
+    toppers = [] 
+    for student in students: 
+        _,average = get_student_marks(student)
+        if average == max_average and student["passed"]: 
+            toppers.append(student)
+    return toppers 
 MENU = """====================================
        STUDENT MANAGEMENT SYSTEM
 ====================================
@@ -229,6 +243,10 @@ while True:
             print(f"Lowest average: {min_average}")
         case 9: 
             print("Display Topper: ")
+            toppers = get_toppers()
+            for topper in toppers: 
+                print_student(topper)
+                print("-"*30)
         case 10: 
             print("Display Subject Stats: ")
         case 11: 
