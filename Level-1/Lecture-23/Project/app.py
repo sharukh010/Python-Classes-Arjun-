@@ -44,6 +44,7 @@ def get_student_grade(student)->str:
         return "D"
     else: 
         return "F"
+
     
 
 MENU = """====================================
@@ -77,7 +78,8 @@ students = [
             "Chemistry":65,
             "Physics":70,
             "Computer Science":75,
-        }
+        },
+        "passed": True,
     },
     {
         "id":2,
@@ -87,10 +89,11 @@ students = [
         "marks":{
             "Math":65,
             "English":70,
-            "Chemistry":85,
+            "Chemistry":25,
             "Physics":90,
             "Computer Science":95,
-        }
+        },
+        "passed":False,
     }
 ] # storage for all the students 
 next_id = 3 
@@ -108,12 +111,16 @@ while True:
             for subject in SUBJECTS: 
                 m = int(input(f"Enter {subject} Marks: "))
                 marks[subject] = m 
+            # any(list)->returns true if any value is true 
+            # all(list)->returns true only when all of them are true 
+            passed = all([value >35 for value in marks.values()])
             student = {
                 "id":next_id,
                 "name":name,
                 "age":age,
                 "gender":gender,
                 "marks":marks.copy(),
+                "passed":passed,
             }
             next_id += 1 
             add_student(student)
@@ -196,6 +203,30 @@ while True:
                 print(f"Grade: {get_student_grade(student)}")
         case 8: 
             print("Display Class Performance: ")
+            registered_students = len(students) # number of registered students 
+            passed_students = sum([student["passed"] for student in students])
+            """
+            sum = 0 
+            for student in students: 
+                sum += student["passed"]
+            """
+            failed_students = registered_students - passed_students
+            class_total = sum([get_student_marks(student)[1] for student in students])
+            class_average = class_total / registered_students 
+            max_average = -1 
+            min_average = 101 
+            for student in students: 
+                _,average = get_student_marks(student)
+                if average > max_average: 
+                    max_average = average 
+                if average < min_average: 
+                    min_average = average 
+            print(f"Registered Students count: {registered_students}")
+            print(f"Number of Passed Students: {passed_students}")
+            print(f"Number of failed Students: {failed_students}")
+            print(f"Overall class average: {class_average}")
+            print(f"Highest average: {max_average}")
+            print(f"Lowest average: {min_average}")
         case 9: 
             print("Display Topper: ")
         case 10: 
