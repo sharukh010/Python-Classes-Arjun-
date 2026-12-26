@@ -61,6 +61,28 @@ def get_toppers():
         if average == max_average and student["passed"]: 
             toppers.append(student)
     return toppers 
+
+def get_subject_stat(subject: str): 
+    marks = [] 
+    pass_count = 0 
+    fail_count = 0 
+    for student in students: 
+        marks.append(student["marks"][subject])
+        if student["marks"][subject] > 35: 
+            pass_count += 1 
+        else: 
+            fail_count += 1 
+    max_marks = max(marks)
+    min_marks = min(marks)
+    average_marks = sum(marks)/len(marks)
+    stat = {
+        "highest_marks":max_marks,
+        "lowest_marks":min_marks,
+        "average_marks":average_marks,
+        "pass_count":pass_count,
+        "fail_count":fail_count,
+    }
+    return stat 
 MENU = """====================================
        STUDENT MANAGEMENT SYSTEM
 ====================================
@@ -249,6 +271,15 @@ while True:
                 print("-"*30)
         case 10: 
             print("Display Subject Stats: ")
+            for subject in SUBJECTS: 
+                print(f"Subject Name: {subject}")
+                stats = get_subject_stat(subject)
+                print(f"Highest Marks: {stats["highest_marks"]}")
+                print(f"Lowest Marks: {stats["lowest_marks"]}")
+                print(f"Average Marks: {stats["average_marks"]}")
+                print(f"Number of students passed: {stats["pass_count"]}")
+                print(f"Number of students failed: {stats["fail_count"]}")
+                print("-"*30)
         case 11: 
             print("Generate Student Report: ")
         case 12: 
