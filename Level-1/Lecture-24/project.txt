@@ -58,3 +58,32 @@ by default next_id should start from 1
 make the menu print again and again so that the user can perform the operations multiple times 
 implement the exit feature 
 whenever the user enter 14 you should exit the application (exit the loop)
+
+version-3: 
+implement adding a book: 
+take the following data from the user 
+book title: <str> 
+author: <str> 
+
+default values: 
+available: True 
+borrow_count: 0 
+id: <autogenerate by next_id> 
+
+after the book is added print the following message 
+
+Book with ID: <id> added..
+
+sample input: 
+[MENU]
+Enter a choice: 1 
+=========================
+     Adding a Book 
+=========================
+Title: Harry potter 
+Author: J.K. Rowling 
+
+sample output: 
+Book with ID: 1 added...
+
+note: The book details should be stored as a dictionary and need to be added to the books list use appropriate keys to hold values 
