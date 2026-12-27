@@ -330,3 +330,8 @@ while True:
             break 
         case _: 
             print("Invalid choice.Try again.")
+    sub_choice = input("Do you want to continue? [y/n] : ")
+    if sub_choice == "n": 
+        break 
+    else: 
+        continue 
