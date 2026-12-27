@@ -10,6 +10,34 @@ def print_student(student: dict):
             for subject in student["marks"]: 
                 print(f"{subject.title()}: {student["marks"][subject]}")
 
+def get_student_report(student,total,average,grade): 
+    report = (
+    f"""
+        ==================================
+           Trida Pro School of Olympaid
+        ==================================
+                  STUDENT REPORT 
+        ==================================
+        ID: {student["id"]}
+        Name: {student["name"]}
+        Gender: {student["gender"]}
+        Age: {student["age"]}
+        ----------------------------------
+        Subject Marks: 
+        Maths            : {student["marks"]["Math"]}
+        English          : {student["marks"]["English"]}
+        Chemistry        : {student["marks"]["Chemistry"]}
+        Physics          : {student["marks"]["Physics"]}
+        Computer Science : {student["marks"]["Computer Science"]}
+        ------------------------------------
+        Summary: 
+        Total Marks      :  {total}
+        Average Marks    :  {average}
+        Grade            :  {grade}
+        Result           : {"PASSED" if student["passed"] else "FAILED"}
+        ======================================
+    """)
+    return report
 def print_students(): 
     for student in students: 
         print_student(student)
@@ -282,6 +310,21 @@ while True:
                 print("-"*30)
         case 11: 
             print("Generate Student Report: ")
+            # - Student information.
+            # - Subject-wise marks.
+            # - Total marks.
+            # - Average marks.
+            # - Grade.
+            # - Pass/fail status.
+            student_id = int(input("ID: "))
+            student = get_student(student_id)
+            if student is None: 
+                print("Student not found..")
+            else: 
+                total,average = get_student_marks(student)
+                grade = get_student_grade(student)
+                report = get_student_report(student,total,average,grade)
+                print(report)
         case 12: 
             print("Exiting..")
             break 
