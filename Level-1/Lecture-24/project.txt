@@ -50,3 +50,11 @@ sample output:
 Adding a book: 
 
 just take one choice and perform one operation 
+
+
+version-2: 
+add a empty list named books and a variable next_id which is used to generate next id of the book 
+by default next_id should start from 1 
+make the menu print again and again so that the user can perform the operations multiple times 
+implement the exit feature 
+whenever the user enter 14 you should exit the application (exit the loop)
