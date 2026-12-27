@@ -1,0 +1,52 @@
+Application name: Library Management System 
+
+version-1: 
+Write a program which print the following menu 
+Menu: 
+====================================
+       LIBRARY MANAGEMENT SYSTEM
+====================================
+
+1. Add New Book
+2. View All Books
+3. Search Book
+4. Update Book Details
+5. Delete Book
+6. Register Library Member
+7. View All Members
+8. Issue Book
+9. Return Book
+10. View Issued Books
+11. Display Book Statistics
+12. Display Member Borrowing History
+13. Generate Library Report
+14. Exit
+
+get the choice(1-14) from the user 
+and based on the choice print just the heading of what operation that you are performing 
+
+sample input: 
+====================================
+       LIBRARY MANAGEMENT SYSTEM
+====================================
+
+1. Add New Book
+2. View All Books
+3. Search Book
+4. Update Book Details
+5. Delete Book
+6. Register Library Member
+7. View All Members
+8. Issue Book
+9. Return Book
+10. View Issued Books
+11. Display Book Statistics
+12. Display Member Borrowing History
+13. Generate Library Report
+14. Exit
+Enter your choice: 1 
+
+sample output: 
+Adding a book: 
+
+just take one choice and perform one operation 
