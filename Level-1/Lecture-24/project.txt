@@ -125,3 +125,50 @@ Author updated successfully..
 
 - if book is not present print "Book not found" 
 
+version-6: 
+Delete a book: 
+- get the id from the user 
+- if the book is available delete the book from the books list 
+- if the book is not available print "Book not found" 
+hint: remove() function inside a list 
+
+Display issued books: 
+- update the print_books(issued)  function by default issued will be None 
+- when issued is None print all the books that includes borrowed and available 
+- call print_books(True) when issued is true only print those books which are not available 
+- when issued = False print books which are available
+
+
+
+# homework 
+updated the dummy data add a field called "borrowed_by" it is going to hold the id of 
+the person who borrowed that book 
+it will only hold current user 
+
+Register Library Member: 
+- autogenerate the user id 
+hint: create another variable called next_user_id 
+- take name from the user 
+- take age from the user 
+- take the year of registration 
+
+dict: 
+{
+       "id":<int> , 
+       "name":<str>,
+       "age":<int>,
+       "year":<int> 
+}
+
+add all users to users list 
+
+Issue a book 
+- take the book id as input 
+- if the book is present in the books 
+- check if it is available 
+- if it is available take the user who is issue book 
+- define a function called get_user(user_id) return user or None 
+- if it is none that means user is not found so print that message 
+- if found set the user_id to borrowed_by field in the book dictionary and increase Borrow_count by 1 
+- if the book is not available print not available 
+- if the book is not found print not found 
