@@ -101,3 +101,27 @@ Available: True
 Borrow_count: 0 
 ------------
 define one more function print_books() this function run over all the books and print the book details after every book detail print a line here we use print_book to print single book details 
+
+version-5: 
+
+Update a book: 
+- take the book id from the user 
+- get the book details by book id 
+- if the book is available 
+- ask the user what he wants to edit (title or author)
+options: 
+1. Title 
+2. Author 
+Choose what you want to edit: 1 
+Enter a new Title: harry potter 
+Title updated successfully.. 
+
+options: 
+1. Title 
+2. Author 
+Choose what you want to edit: 2 
+Enter a new Author: J.K. Rowling  
+Author updated successfully..
+
+- if book is not present print "Book not found" 
+
